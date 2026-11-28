@@ -1,0 +1,462 @@
+%%%%%%%%%
+% SETUP %
+%%%%%%%%%
+
+\documentclass{beamer}
+\mode<presentation> {
+	\usetheme{Madrid}
+}
+\setbeamertemplate{frametitle continuation}[from second][]
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{adjustbox}
+\usetikzlibrary{knots}
+\usetikzlibrary{arrows.meta} 
+
+% Title.
+\title[Lusztig--Vogan Categories of Equal Rank 2]{Lusztig--Vogan Categories of Equal Rank 2}
+\author{Daniel Dunmore}
+\institute[UNSW]{
+	University of New South Wales \\
+	\medskip
+	\textit{d.dunmore@unsw.edu.au}
+}
+\date{AustMS 2026}
+
+% Bibliography.
+\usepackage[%
+	backend = biber,
+	% BibLaTeX-Math package: https://github.com/konn/biblatex-math
+	style = math-alphabetic,
+	giveninits = true,
+	dashed = false,
+	url = false,
+	doi = false,
+	sorting = none,
+	minalphanames = 3,
+	maxalphanames = 4
+]{biblatex}
+% Use the default font size for the bibliography.
+\renewcommand*{\bibfont}{\normalsize}
+% Use title case rather than sentence case for references.
+\DeclareFieldFormat{titlecase}{#1}
+% Put last names before first names.
+\DeclareNameAlias{default}{family-given}
+% Used for articles with appendices written by other authors.
+\NewBibliographyString{bywithappendix}
+\DefineBibliographyStrings{english}{
+	bywithappendix = {with an appendix by}
+}
+% Specify the bibliography data file to use.
+%\addbibresource{References.bib}
+% Sort by order present in .bib file.
+\nocite{*}
+
+
+%%%%%%%%%%%%
+% NOTATION %
+%%%%%%%%%%%%
+
+\usepackage{mathrsfs}
+
+% Adds integral notation like \oiint.
+\usepackage{esint}
+% Blackboard bold symbols.
+\usepackage{bbm}
+
+\usepackage{accents}
+% Tilde notation for vectors.
+\newcommand{\ut}[1]{\underaccent{\tilde}{#1}}
+% Arrow notation for vectors.
+\usepackage{harpoon}
+% Dirac bra-ket notation for quantum states.
+\usepackage{braket}
+
+% Differential formatting.
+\usepackage{ifthen}
+\usepackage{etoolbox}
+\newcommand*{\ndiff}[1]{\mathrm{d}#1}
+\newcommand*{\sdiff}[1]{\mathop{}\!\ndiff{#1}}
+\newcommand{\rdiff}[3][]{
+	\ifthenelse{\equal{#1}{}}
+	{\frac{\mathrm{d}#2}{\mathrm{d}#3}}
+	{\frac{\mathrm{d}^{#1}#2}{\forcsvlist\ndiff{#3}}}
+}
+\newcommand*{\npiff}[1]{\mathrm{\partial}#1}
+\newcommand*{\spiff}[1]{\mathop{}\!\npiff{#1}}
+\newcommand{\rpiff}[3][]{
+	\ifthenelse{\equal{#1}{}}
+	{\frac{\mathrm{\partial}#2}{\mathrm{\partial}#3}}
+	{\frac{\mathrm{\partial}^{#1}#2}{\forcsvlist\npiff{#3}}}
+}
+% Inexact differential for physics.
+\newcommand*{\dbar}[1]{\mathop{}\!\mathrm{\dj}#1}
+
+% Metrics, inner products and norms.
+\usepackage{mathtools}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\inprod}{\langle}{\rangle}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+% This is used if we want an empty norm. 
+\newcommand{\blank}{{}\cdot{}}
+
+% Function notation.
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\coker}{\mathrm{Coker}}
+\newcommand{\im}{\mathrm{Im}}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\coev}{\mathrm{coev}}
+
+% Category theory notation.
+%\newcommand{\obset}{\textnormal{Ob}_{#1}\!\left(#2\right)}
+%\newcommand{\morset}[2][]{\textnormal{Mor}_{#1}\!\left(#2\right)}
+%\newcommand{\homset}[2][]{\textnormal{Hom}_{#1}\!\left(#2\right)}
+%\newcommand{\End}[2][]{\textnormal{End}_{#1}\!\left(#2\right)}
+%\newcommand{\opp}[1]{{#1}^{\textnormal{op}}}
+%\newcommand{\textcat}[1]{\textnormal{\textsf{#1}}}
+\newcommand{\obset}{\mathrm{Ob}}
+\newcommand{\morset}{\mathrm{Mor}}
+\newcommand{\homset}{\mathrm{Hom}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\opp}{\mathrm{op}}
+\newcommand{\textcat}[1]{\mathrm{\textsf{#1}}}
+\newcommand{\textobj}[1]{\mathrm{\texttt{#1}}}
+
+% Special notation.
+%\newcommand{\chr}{\textnormal{char}}
+%\newcommand{\Tr}{\textnormal{Tr}}
+%\newcommand{\trv}{\textnormal{tr}}
+%\newcommand{\Dim}{\textnormal{Dim}}
+%\newcommand{\FPdim}{\textnormal{FPdim}}
+\newcommand{\chr}{\mathrm{char}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\trv}{\mathrm{tr}}
+\newcommand{\Dim}{\mathrm{Dim}}
+\newcommand{\FPdim}{\mathrm{FPdim}}
+
+% Hiragana "yo" for the Yoneda embeddings.
+\newcommand{\yo}{\text{\usefont{U}{min}{m}{n}\symbol{'210}}}
+\DeclareFontFamily{U}{min}{}
+\DeclareFontShape{U}{min}{m}{n}{<-> udmj30}{}
+
+% Representation theory notation.
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Alt}{\mathrm{Alt}}
+
+\usepackage{calc}
+
+\newcommand*{\emphasis}[1]{\textcolor{structure}{\em #1}}
+
+\usefonttheme[onlymath]{serif}
+
+\DeclareCiteCommand{\aycite}
+{\boolfalse{citetracker}\boolfalse{pagetracker}}
+{\printtext[bibhyperref]{\printnames{labelname}\addcomma\addspace\printfield{year}}}
+{\multicitedelim}
+{}
+
+% Closed square root.
+\def\DHLhksqrt[#1]#2#3{
+	\setbox0=\hbox{\nhphantom{$#2\sqrt[#1]{#3\,}$}\phantom{$#2\sqrt{#3\,}$}$#2\sqrt[#1]{#3\,}$}\dimen0=\ht0
+	\advance\dimen0-0.4\ht0
+	\setbox2=\hbox{\vrule height\ht0 depth -\dimen0}
+	{\box0\lower0.5pt\box2}
+}
+\newcommand\csqrt[2][]{\mathchoice
+	{\DHLhksqrt[#1]{\displaystyle}{#2}}
+	{\DHLhksqrt[#1]{\textstyle}{#2}}
+	{\DHLhksqrt[#1]{\scriptstyle}{#2}}
+	{\DHLhksqrt[#1]{\scriptscriptstyle}{#2}}
+}
+
+% Negative horizontal phantom.
+\newcommand{\nhphantom}[1]{\sbox0{#1}\hspace{-\the\wd0}}
+
+% Long squiggly arrow.
+\usetikzlibrary{decorations.pathmorphing}
+\newcommand\xlsquigarrow[1]{\mathrel{
+	\begin{tikzpicture}[baseline={(current bounding box.south)}]
+		\node[inner sep=.44ex,align=center] (tmp) {$\scriptstyle #1$};
+		\path[draw,<-,decorate,decoration={zigzag,amplitude=1pt,segment length=1.75mm,pre length=3.5pt}] (tmp.south west) -- (tmp.south east);
+	\end{tikzpicture}
+}}
+\newcommand\xrsquigarrow[1]{\mathrel{
+	\begin{tikzpicture}[baseline={(current bounding box.south)}]
+		\node[inner sep=.44ex,align=center] (tmp) {$\scriptstyle #1$};
+		\path[draw,<-,decorate,decoration={zigzag,amplitude=-1pt,segment length=1.75mm,pre length=3.5pt}] (tmp.south east) -- (tmp.south west);
+	\end{tikzpicture}
+}}
+\newcommand\xlrsquigarrow[1]{\mathrel{
+	\begin{tikzpicture}[baseline={(current bounding box.south)}]
+		\node[inner sep=.44ex,align=center] (tmp) {$\scriptstyle #1$};
+		\path[draw,<->,decorate,decoration={zigzag,amplitude=-1pt,segment length=1.75mm,pre length=3.5pt, post length=2.75pt}] (tmp.south east) -- (tmp.south west);
+	\end{tikzpicture}
+}}
+
+\newtheorem{theoremdefinition}{Theorem-Definition}
+
+\usepackage{stmaryrd}
+
+\renewcommand*{\bibfont}{\normalfont\footnotesize}
+
+\setlength{\leftmargini}{30pt}
+
+
+%%%%%%%%%%%%
+% DOCUMENT %
+%%%%%%%%%%%%
+
+\begin{document}
+
+%%%%%%%%%%%
+% Prelude %
+%%%%%%%%%%%
+
+\begin{frame}
+\noindent\\[-20pt]
+\begin{figure}[!ht]
+\titlepage
+\noindent\\[-20pt]
+\hspace{3.5cm}\hfill\includegraphics[width=3.5cm]{QR}\hfill\hspace{3.5cm}
+\end{figure}
+\end{frame}
+
+\begin{frame}
+\frametitle{Prelude}
+\begin{center}
+\begin{minipage}{\widthof{(4) The Non-Unitary Setting: Leavitt Algebras}}
+\setlength{\parskip}{4ex}
+\tableofcontents
+\end{minipage}
+\end{center}
+\end{frame}
+
+\section{Motivation}
+
+\begin{frame}
+\frametitle{Motivation}
+\begin{center}
+\noindent\\[-3.5ex]
+\begin{tikzcd}[labels={inner sep=10pt}, row sep=35pt]
+\textup{Soergel bimodules $\mathbb{S}\mathsf{Bim}$}\arrow[squiggly, d, "\textup{decategorify}"']\pgfmatrixnextcell\textup{\textcolor{white}{Lusztig--Vogan category $N_{LV}$}}\\
+\textup{Hecke algebra $\mathcal{H}$}\arrow[squiggly, d, "\textup{KL theory}"']\pgfmatrixnextcell\textup{\textcolor{white}{Lusztig--Vogan module $M_{LV}$}}\\
+%\textup{Hecke algebra $\mathcal{H}$}\arrow[squiggly, d, "\textup{KL polynomials}"']\pgfmatrixnextcell\textup{Lusztig--Vogan module $M_{LV}$}\arrow[squiggly, d, "\textup{KLV polynomials}"]\\
+\begin{matrix}\textup{Composition factors of}\\\textup{Verma modules}\end{matrix}\arrow[squiggly, d]\pgfmatrixnextcell\begin{matrix}\textup{\textcolor{white}{Composition factors of}}\\\textup{\textcolor{white}{Harish--Chandra modules}}\end{matrix}\\
+\begin{matrix}\textup{Representation theory of complex}\\\textup{simply-connected Lie groups}\end{matrix}\pgfmatrixnextcell\begin{matrix}\textup{\textcolor{white}{Representation theory of real}}\\\textup{\textcolor{white}{reductive Lie groups}}\end{matrix}
+\end{tikzcd}
+\end{center}
+\end{frame}
+
+\begin{frame}
+\frametitle{Motivation}
+\begin{center}
+\noindent\\[-3.5ex]
+\begin{tikzcd}[labels={inner sep=10pt}, row sep=35pt]
+\textup{Soergel bimodules $\mathbb{S}\mathsf{Bim}$}\arrow[squiggly, d, "\textup{decategorify}"']\pgfmatrixnextcell\textup{Lusztig--Vogan category $N_{LV}$}\arrow[squiggly, d, "\textup{decategorify}"]\\
+\textup{Hecke algebra $\mathcal{H}$}\arrow[squiggly, d, "\textup{KL theory}"']\pgfmatrixnextcell\textup{Lusztig--Vogan module $M_{LV}$}\arrow[squiggly, d, "\textup{KLV theory}"]\\
+%\textup{Hecke algebra $\mathcal{H}$}\arrow[squiggly, d, "\textup{KL polynomials}"']\pgfmatrixnextcell\textup{Lusztig--Vogan module $M_{LV}$}\arrow[squiggly, d, "\textup{KLV polynomials}"]\\
+\begin{matrix}\textup{Composition factors of}\\\textup{Verma modules}\end{matrix}\arrow[squiggly, d]\pgfmatrixnextcell\begin{matrix}\textup{Composition factors of}\\\textup{Harish--Chandra modules}\arrow[squiggly, d]\end{matrix}\\
+\begin{matrix}\textup{Representation theory of complex}\\\textup{simply-connected Lie groups}\end{matrix}\pgfmatrixnextcell\begin{matrix}\textup{Representation theory of real}\\\textup{reductive Lie groups}\end{matrix}
+\end{tikzcd}
+\end{center}
+\end{frame}
+
+\section{What are Lusztig--Vogan Categories?}
+
+\begin{frame}
+\frametitle{Main Ingredients}
+\begin{center}
+\begin{tikzcd}[labels={inner sep=10pt}, column sep=-40pt, row sep=-5pt]
+\pgfmatrixnextcell\begin{matrix}\textup{holomorphic involution}\\\textup{$\theta : G \to G$}\end{matrix}\arrow[dddddddddddddddddddd]\\
+\begin{matrix}\textup{complex connected reductive}\\\textup{algebraic group $G$}\end{matrix}\arrow[dddddddddddddddddddr]\pgfmatrixnextcell\pgfmatrixnextcell\begin{matrix}\textup{finite index subgroup}\\\textup{$K \subseteq G^\theta$}\end{matrix}\arrow[dddddddddddddddddddl]\\
+\pgfmatrixnextcell\quad\\
+\pgfmatrixnextcell\quad\\
+\pgfmatrixnextcell\quad\\
+\pgfmatrixnextcell\quad\\
+\pgfmatrixnextcell\quad\\
+\pgfmatrixnextcell\quad\\
+\pgfmatrixnextcell\quad\\
+\pgfmatrixnextcell\quad\\
+\pgfmatrixnextcell\quad\\
+\pgfmatrixnextcell\quad\\
+\pgfmatrixnextcell\quad\\
+\pgfmatrixnextcell\quad\\
+\pgfmatrixnextcell\quad\\
+\pgfmatrixnextcell\quad\\
+\pgfmatrixnextcell\quad\\
+\pgfmatrixnextcell\quad\\
+\pgfmatrixnextcell\quad\\
+\pgfmatrixnextcell\quad\\
+\pgfmatrixnextcell\begin{matrix}\textup{real reductive group $G_\mathbb{R}$}\\\textup{Lusztig--Vogan module $M_{LV}$}\end{matrix}
+\end{tikzcd}
+\end{center}
+%\noindent Suppose we have
+%\begin{itemize}
+%\item a \textcolor{structure}{complex connected reductive algebraic group} $G$;
+%\item a \textcolor{structure}{holomorphic involution} $\theta : G \to G$;
+%\item a \textcolor{structure}{finite index subgroup} $K$ of the fixed point group $G^\theta$.\\[2ex]
+%\end{itemize}
+%\noindent Associated to this data we have
+%\begin{itemize}
+%\item a \textcolor{structure}{real reductive group} $G_\mathbb{R}$;
+%\item a \textcolor{structure}{Lusztig--Vogan module} $M_{LV}$.
+%\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{What are Lusztig--Vogan Categories?}
+\noindent Let $W$ be the Weyl group of $G$ and $W_K$ the Weyl group of $K$.\\[2ex]
+
+\noindent Fix a set of simple reflections $S \subset W$.\\[2ex]\pause
+
+\noindent In the equal rank setting, the associated \textcolor{structure}{Lusztig--Vogan category} is
+\begin{align*}
+\begin{split}
+\mathcal{N}_{LV}^0 \coloneqq \langle R_w \otimes_R X : [w] \in W_K\backslash W,\ X \in \obset(\mathbb{S}\textcat{\textup{Bim}}(W, S))\rangle_{\oplus,\ominus,(1)}
+\end{split}
+\end{align*}
+\noindent Soergel bimodules are $(R, R)$-bimodules. The objects in this category are \textcolor{structure}{$(R^{W_K}, R)$-bimodules}.
+\end{frame}
+
+%\begin{frame}
+%\frametitle{What are Lusztig--Vogan Categories?}
+%\noindent Let $W$ be the Weyl group of $G$ and $W_K$ the Weyl group of $K$.\\[2ex]
+%
+%\noindent Fix a set of simple reflections $S \subset W$.\\[2ex]
+%
+%\noindent In the equal rank setting, the associated \textcolor{structure}{Lusztig--Vogan category} is
+%\begin{align*}
+%\begin{split}
+%\textcolor{lightgray}{\mathcal{N}_{LV}^0 \coloneqq \langle R_w \otimes_R X : [w] \in W_K\backslash W,\ X \in \obset(\mathbb{S}\textcat{\textup{Bim}}(W, S))\rangle_{\oplus,\ominus,(1)}}
+%\end{split}
+%\end{align*}
+%\noindent Soergel bimodules are $(R, R)$-bimodules. The objects in this category are \textcolor{structure}{$(R^{W_K}, R)$-bimodules}.
+%\end{frame}
+
+\section{Examples}
+
+\begin{frame}
+\frametitle{First Steps -- Type $A_1$}
+\noindent Let $G \coloneqq \textup{SL}(2, \mathbb{C})$. This group has two real forms:
+\begin{itemize}
+\item a \textcolor{structure}{compact form} $\textup{SU}(2)$;
+\item a \textcolor{structure}{split form} $\textup{SU}(1, 1)$.\\[2ex]
+\end{itemize}\pause
+
+\noindent Taking $G_\mathbb{R} \coloneqq \textup{SU}(1, 1)$ gives $W = S_2 = \{1, s\}$ and $W_K = S_1 = \{1\}$.\linebreak Thus $W_K\backslash W = \{[1], [s]\}$.\pause
+
+\begin{center}\noindent\\[-4ex]
+\begin{tikzcd}[labels={outer sep=-0.65cm}, nodes={circle, minimum size=1.75cm, inner sep=0cm, outer sep=-0.5cm}, cramped, column sep=-0.5cm, row sep=-0.5cm, baseline=0.4cm]
+\pgfmatrixnextcell R \otimes_R B_s\arrow[out=60, in=120, loop, looseness=5, "s"'] \pgfmatrixnextcell\\
+R\arrow[ur, "s"] \pgfmatrixnextcell\pgfmatrixnextcell R_s\arrow[ul, "s"']
+\end{tikzcd}
+\end{center}
+\noindent\\[-8ex]
+\end{frame}
+
+\begin{frame}
+\frametitle{A Bit More Involved -- Type $A_2$}
+\noindent\\[-12ex] Let $G \coloneqq \textup{SL}(3, \mathbb{C})$. It admits the \textcolor{structure}{quasi-split form} $G_\mathbb{R} \coloneqq \textup{SU}(2, 1)$.\\[19ex]
+
+\begin{center}
+\hspace{4.25cm}\begin{tikzcd}[overlay, labels={outer sep=-1cm}, nodes={circle, minimum size=2.5cm, inner sep=-0.25cm, outer sep=-0.75cm}, cramped, column sep=-0.75cm, row sep=-0.75cm]
+\pgfmatrixnextcell \pgfmatrixnextcell R^s \otimes_{R^{s,t}} R\arrow[out=60, in=120, loop, looseness=5, "{s,t}"'] \pgfmatrixnextcell \pgfmatrixnextcell\\
+\pgfmatrixnextcell R \otimes_R B_t\arrow[dl, shift right, "s"']\arrow[ur, "s"]\arrow[out=80, in=140, loop, looseness=5, "t"'] \pgfmatrixnextcell \pgfmatrixnextcell R_t \otimes_R B_s\arrow[dr, shift right, "t"']\arrow[ul, "t"']\arrow[out=40, in=100, loop, looseness=5, "s"'] \pgfmatrixnextcell\\
+R\arrow[ur, shift right, "t"']\arrow[out=220, in=280, loop, looseness=5, "s"'] \pgfmatrixnextcell \pgfmatrixnextcell R_t\arrow[ul, "t"]\arrow[ur, "s"'] \pgfmatrixnextcell \pgfmatrixnextcell R_{ts}\arrow[ul, shift right, "s"']\arrow[out=260, in=320, loop, looseness=5, "t"', outer sep=-0.5cm]
+\end{tikzcd}\hspace{4.25cm}.
+\end{center}
+\end{frame}
+
+\begin{frame}
+\frametitle{The Breaking Point -- Type $G_2$}
+\noindent\\[-10ex] In our paper, we also successfully compute type $C_2$ by hand.\\[2ex]
+
+\noindent However, our manual techniques fall apart in type $G_2$. It's simply too big!\\[12ex]
+
+\begin{center}
+\hspace{4.25cm}\begin{tikzcd}[overlay, labels={outer sep=-1cm}, nodes={circle, minimum size=2.5cm, inner sep=-0.25cm, outer sep=-0.75cm}, cramped, column sep=-0.75cm, row sep=-0.75cm]
+\pgfmatrixnextcell \textup{???} \pgfmatrixnextcell \pgfmatrixnextcell  \textup{???}\\
+\pgfmatrixnextcell R \otimes_R B_s\arrow[dl, shift right, "t"']\arrow[u, "t"]\arrow[out=110, in=170, loop, looseness=5, "s"', start anchor={[xshift=-15pt]}, end anchor={[xshift=-15pt]}] \pgfmatrixnextcell \pgfmatrixnextcell R \otimes_R B_t\arrow[dr, shift right, "s"']\arrow[u, "s"']\arrow[out=10, in=70, loop, looseness=5, "t"', start anchor={[xshift=15pt]}, end anchor={[xshift=15pt]}] \pgfmatrixnextcell\\
+R_s\arrow[ur, shift right, "s"']\arrow[out=220, in=280, loop, looseness=5, "t"'] \pgfmatrixnextcell \pgfmatrixnextcell R\arrow[ul, "s"]\arrow[ur, "t"'] \pgfmatrixnextcell \pgfmatrixnextcell R_t\arrow[ul, shift right, "t"']\arrow[out=260, in=320, loop, looseness=5, "s"', outer sep=-0.5cm]
+\end{tikzcd}\hspace{4.25cm}.
+\end{center}
+\end{frame}
+
+\section{The Algorithm}
+
+\begin{frame}
+\frametitle{The Algorithm}
+\noindent Luckily, there is a major of our advantage of our categorified setting.\\[2ex]
+
+\noindent In particular, the objects of $N_{LV}$ are \textcolor{structure}{Krull--Schmidt} $(R^{W_K}, R)$-bimodules that are \textcolor{structure}{graded free of finite rank} as right $R$-modules.\\[2ex]
+
+\noindent This means that, for any $Q \in \obset(N_{LV})$ that is rank $n$ as a right $R$-module, \textcolor{structure}{$Q \cong R^{\oplus n}$} and \textcolor{structure}{$\textup{End}_{\textup{Mod-}R}(Q) \cong M_n(R)$}.\\[2ex]
+
+\noindent This motivates the following.
+\end{frame}
+
+\begin{frame}
+\frametitle{The Algorithm}
+\begin{enumerate}
+\item Start on layer $1$: encode each standard bimodule as a graded basis together with a set of $R^{W_K}$-action matrices.\pause
+\item Tensor each bimodule $Q$ on the current layer by $B_s$.\pause
+\item Find a complete set of orthogonal primitive idempotents for each $Q \otimes_R B_s$.\pause
+\item Encode each primitive idempotent as an indecomposable bimodule.\pause
+\item Determine which indecomposables are isomorphic to ones we have seen.\pause
+\item Repeat from step 2 with the new indecomposables we've found.
+\end{enumerate}
+\end{frame}
+
+\section{Demonstration}
+
+\begin{frame}
+\frametitle{Demonstration -- Pond Skater (Type $G_2$)}
+\noindent\\[4ex]
+\adjustbox{scale=0.75,center}{
+\begin{tikzcd}[overlay, labels={outer sep=-1cm}, nodes={circle, minimum size=2.5cm, inner sep=-0.25cm, outer sep=-0.75cm}, cramped, column sep=-0.75cm, row sep=-0.75cm]
+Q_{10}\arrow[dr, shift right, "s"']\arrow[out=110, in=170, loop, looseness=5, "t"'] \pgfmatrixnextcell \pgfmatrixnextcell B_{big}\arrow[out=110, in=170, loop, looseness=5, "t"']\arrow[out=10, in=70, loop, looseness=5, "s"'] \pgfmatrixnextcell \pgfmatrixnextcell Q_{11}\arrow[dl, shift right, "t"']\arrow[out=10, in=70, loop, looseness=5, "s"']\\
+\pgfmatrixnextcell Q_8\arrow[ur, "t"]\arrow[ul, shift right, "t"']\arrow[d, shift right, "t"']\arrow[out=170, in=230, loop, looseness=5, "s"'] \pgfmatrixnextcell \pgfmatrixnextcell Q_9\arrow[ul, "s"']\arrow[ur, shift right, "s"']\arrow[d, shift right, "s"']\arrow[out=-50, in=10, loop, looseness=5, "t"'] \pgfmatrixnextcell\\
+\pgfmatrixnextcell Q_6\arrow[u, shift right, "s"']\arrow[d, shift right, "s"']\arrow[out=150, in=210, loop, looseness=5, "t"'] \pgfmatrixnextcell \pgfmatrixnextcell Q_7\arrow[u, shift right, "t"']\arrow[d, shift right, "t"']\arrow[out=-30, in=30, loop, looseness=5, "s"'] \pgfmatrixnextcell\\
+\pgfmatrixnextcell R \otimes_R B_s\arrow[dl, shift right, "t"']\arrow[u, shift right, "t"']\arrow[out=110, in=170, loop, looseness=5, "s"', start anchor={[xshift=-15pt]}, end anchor={[xshift=-15pt]}] \pgfmatrixnextcell \pgfmatrixnextcell R \otimes_R B_t\arrow[dr, shift right, "s"']\arrow[u, shift right, "s"']\arrow[out=10, in=70, loop, looseness=5, "t"', start anchor={[xshift=15pt]}, end anchor={[xshift=15pt]}] \pgfmatrixnextcell\\
+R_s\arrow[ur, shift right, "s"']\arrow[out=220, in=280, loop, looseness=5, "t"'] \pgfmatrixnextcell \pgfmatrixnextcell R\arrow[ul, "s"]\arrow[ur, "t"'] \pgfmatrixnextcell \pgfmatrixnextcell R_t\arrow[ul, shift right, "t"']\arrow[out=260, in=320, loop, looseness=5, "s"', outer sep=-0.5cm]
+\end{tikzcd}
+}
+\end{frame}
+
+\begin{frame}
+\frametitle{Generalizations}
+\noindent We have primarily been constructing Lusztig--Vogan categories using Weyl groups.\\[2ex]
+
+\noindent In principle, our construction works with a Coxeter system $(W, S)$ together with a finite index subgroup $W_K \subseteq W$.\\[2ex]
+
+\noindent These categories don't inherit the geometry of the Lusztig--Vogan module.\\[2ex]
+
+\noindent Almost nothing is known about them!
+\end{frame}
+
+%%%%%%%%%%%%%%
+% References %
+%%%%%%%%%%%%%%
+
+%\section*{References}
+%
+%\begin{frame}[allowframebreaks]
+%\frametitle{References}
+%\printbibliography[heading = none]
+%\end{frame}
+
+%%%%%%%%%%%%%
+% Thank you %
+%%%%%%%%%%%%%
+
+\begin{frame}
+\noindent\centerline{\LARGE\textcolor{structure}{\underline{Thank you very much for your attention!}}}
+%\vspace*{2em}
+%\centerline{\LARGE Any questions?}
+\end{frame}
+
+\end{document}
