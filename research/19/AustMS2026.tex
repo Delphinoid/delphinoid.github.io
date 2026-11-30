@@ -402,19 +402,104 @@ R_s\arrow[ur, shift right, "s"']\arrow[out=220, in=280, loop, looseness=5, "t"']
 \begin{frame}
 \frametitle{The Algorithm}
 \begin{enumerate}
-\item Start on layer $1$: encode each standard bimodule as a graded basis together with a set of $R^{W_K}$-action matrices.\pause
-\item Tensor each bimodule $Q$ on the current layer by $B_s$.\pause
-\item Find a complete set of orthogonal primitive idempotents for each $Q \otimes_R B_s$.\pause
-\item Encode each primitive idempotent as an indecomposable bimodule.\pause
-\item Determine which indecomposables are isomorphic to ones we have seen.\pause
-\item Repeat from step 2 with the new indecomposables we've found.
+\item<+-> Start on layer $1$: encode each standard bimodule as a graded basis together with a set of $R^{W_K}$-action matrices.
+\item<+-> Tensor each bimodule $Q$ on the current layer by $B_s$.
+\item<+-> Find a complete set of orthogonal primitive idempotents for each $Q \otimes_R B_s$.
+\item<+-> Encode each primitive idempotent as an indecomposable bimodule.
+\item<+-> Determine which indecomposables are isomorphic to ones we have seen.
+\item<+-> Repeat from step 2 with the new indecomposables we've found.
 \end{enumerate}
+
+\begin{overlayarea}{\textwidth}{2.5cm}
+\only<1>{\noindent\\[-23ex]\textcolor{structure}{The standard bimodule $R_x$ has the graded basis $b_0 \coloneqq 1$ together with $R^{W_K}$-action scalars $A_f \coloneqq x(f)$ for $f \in R^{W_K}$.}}
+\only<2>{\noindent\\[-19ex]\textcolor{structure}{The Bott--Samelson $B_s$ has the graded basis
+\begin{align*}
+b_{-1} &\coloneqq 1 \otimes_{R^s} 1\\
+b_{1} &\coloneqq \frac{1}{2}(\alpha_s \otimes_{R^s} 1 + 1 \otimes_{R^s} \alpha_s)
+\end{align*}
+\noindent together with $R^{W_K}$-action matrices
+\[
+A_f \coloneqq \begin{pmatrix}s(f)&0\\\delta_s(f)&f\end{pmatrix}
+\]
+\noindent for $f \in R^{W_K}$.}}
+\only<3>{\noindent\\[-13ex]\textcolor{structure}{Let's think about what an endomorphism of $Q \otimes_R B_s$ looks like...}}
+\end{overlayarea}
 \end{frame}
 
 \section{Demonstration}
 
 \begin{frame}
-\frametitle{Demonstration -- Pond Skater (Type $G_2$)}
+\frametitle{Demonstration -- Type $G_2$}
+\noindent\\[4ex]
+\adjustbox{scale=0.75,center}{
+\begin{tikzcd}[overlay, labels={outer sep=-1cm}, nodes={circle, minimum size=2.5cm, inner sep=-0.25cm, outer sep=-0.75cm}, cramped, column sep=-0.75cm, row sep=-0.75cm]
+\textcolor{white}{Q_{10}}\arrow[dr, shift right, "s"'{white}, color=white]\arrow[out=110, in=170, loop, looseness=5, "t"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{B_{big}}\arrow[out=110, in=170, loop, looseness=5, "t"'{white}, color=white]\arrow[out=10, in=70, loop, looseness=5, "s"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{Q_{11}}\arrow[dl, shift right, "t"'{white}, color=white]\arrow[out=10, in=70, loop, looseness=5, "s"'{white}, color=white]\\
+\pgfmatrixnextcell \textcolor{white}{Q_8}\arrow[ur, "t"{white}, color=white]\arrow[ul, shift right, "t"'{white}, color=white]\arrow[d, shift right, "t"'{white}, color=white]\arrow[out=170, in=230, loop, looseness=5, "s"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{Q_9}\arrow[ul, "s"'{white}, color=white]\arrow[ur, shift right, "s"'{white}, color=white]\arrow[d, shift right, "s"'{white}, color=white]\arrow[out=-50, in=10, loop, looseness=5, "t"'{white}, color=white] \pgfmatrixnextcell\\
+\pgfmatrixnextcell \textcolor{white}{Q_6}\arrow[u, shift right, "s"'{white}, color=white]\arrow[d, shift right, "s"'{white}, color=white]\arrow[out=150, in=210, loop, looseness=5, "t"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{Q_7}\arrow[u, shift right, "t"'{white}, color=white]\arrow[d, shift right, "t"'{white}, color=white]\arrow[out=-30, in=30, loop, looseness=5, "s"'{white}, color=white] \pgfmatrixnextcell\\
+\pgfmatrixnextcell \textcolor{white}{R \otimes_R B_s}\arrow[dl, shift right, "t"'{white}, color=white]\arrow[u, shift right, "t"'{white}, color=white]\arrow[out=110, in=170, loop, looseness=5, "s"'{white}, color=white, start anchor={[xshift=-15pt]}, end anchor={[xshift=-15pt]}] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{R \otimes_R B_t}\arrow[dr, shift right, "s"'{white}, color=white]\arrow[u, shift right, "s"'{white}, color=white]\arrow[out=10, in=70, loop, looseness=5, "t"'{white}, color=white, start anchor={[xshift=15pt]}, end anchor={[xshift=15pt]}] \pgfmatrixnextcell\\
+R_s\arrow[ur, shift right, "s"'{white}, color=white]\arrow[out=220, in=280, loop, looseness=5, "t"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell R\arrow[ul, "s"{white}, color=white]\arrow[ur, "t"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell R_t\arrow[ul, shift right, "t"'{white}, color=white]\arrow[out=260, in=320, loop, looseness=5, "s"'{white}, color=white, outer sep=-0.5cm]
+\end{tikzcd}
+}
+\end{frame}
+
+\begin{frame}
+\frametitle{Demonstration -- Type $G_2$}
+\noindent\\[4ex]
+\adjustbox{scale=0.75,center}{
+\begin{tikzcd}[overlay, labels={outer sep=-1cm}, nodes={circle, minimum size=2.5cm, inner sep=-0.25cm, outer sep=-0.75cm}, cramped, column sep=-0.75cm, row sep=-0.75cm]
+\textcolor{white}{Q_{10}}\arrow[dr, shift right, "s"'{white}, color=white]\arrow[out=110, in=170, loop, looseness=5, "t"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{B_{big}}\arrow[out=110, in=170, loop, looseness=5, "t"'{white}, color=white]\arrow[out=10, in=70, loop, looseness=5, "s"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{Q_{11}}\arrow[dl, shift right, "t"'{white}, color=white]\arrow[out=10, in=70, loop, looseness=5, "s"'{white}, color=white]\\
+\pgfmatrixnextcell \textcolor{white}{Q_8}\arrow[ur, "t"{white}, color=white]\arrow[ul, shift right, "t"'{white}, color=white]\arrow[d, shift right, "t"'{white}, color=white]\arrow[out=170, in=230, loop, looseness=5, "s"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{Q_9}\arrow[ul, "s"'{white}, color=white]\arrow[ur, shift right, "s"'{white}, color=white]\arrow[d, shift right, "s"'{white}, color=white]\arrow[out=-50, in=10, loop, looseness=5, "t"'{white}, color=white] \pgfmatrixnextcell\\
+\pgfmatrixnextcell \textcolor{white}{Q_6}\arrow[u, shift right, "s"'{white}, color=white]\arrow[d, shift right, "s"'{white}, color=white]\arrow[out=150, in=210, loop, looseness=5, "t"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{Q_7}\arrow[u, shift right, "t"'{white}, color=white]\arrow[d, shift right, "t"'{white}, color=white]\arrow[out=-30, in=30, loop, looseness=5, "s"'{white}, color=white] \pgfmatrixnextcell\\
+\pgfmatrixnextcell R \otimes_R B_s\arrow[dl, shift right, "t"'{white}, color=white]\arrow[u, shift right, "t"'{white}, color=white]\arrow[out=110, in=170, loop, looseness=5, "s"'{white}, color=white, start anchor={[xshift=-15pt]}, end anchor={[xshift=-15pt]}] \pgfmatrixnextcell \pgfmatrixnextcell R \otimes_R B_t\arrow[dr, shift right, "s"'{white}, color=white]\arrow[u, shift right, "s"'{white}, color=white]\arrow[out=10, in=70, loop, looseness=5, "t"'{white}, color=white, start anchor={[xshift=15pt]}, end anchor={[xshift=15pt]}] \pgfmatrixnextcell\\
+R_s\arrow[ur, shift right, "s"'{white}, color=white]\arrow[out=220, in=280, loop, looseness=5, "t"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell R\arrow[ul, "s"]\arrow[ur, "t"'] \pgfmatrixnextcell \pgfmatrixnextcell R_t\arrow[ul, shift right, "t"'{white}, color=white]\arrow[out=260, in=320, loop, looseness=5, "s"'{white}, color=white, outer sep=-0.5cm]
+\end{tikzcd}
+}
+\end{frame}
+
+\begin{frame}
+\frametitle{Demonstration -- Type $G_2$}
+\noindent\\[4ex]
+\adjustbox{scale=0.75,center}{
+\begin{tikzcd}[overlay, labels={outer sep=-1cm}, nodes={circle, minimum size=2.5cm, inner sep=-0.25cm, outer sep=-0.75cm}, cramped, column sep=-0.75cm, row sep=-0.75cm]
+\textcolor{white}{Q_{10}}\arrow[dr, shift right, "s"'{white}, color=white]\arrow[out=110, in=170, loop, looseness=5, "t"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{B_{big}}\arrow[out=110, in=170, loop, looseness=5, "t"'{white}, color=white]\arrow[out=10, in=70, loop, looseness=5, "s"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{Q_{11}}\arrow[dl, shift right, "t"'{white}, color=white]\arrow[out=10, in=70, loop, looseness=5, "s"'{white}, color=white]\\
+\pgfmatrixnextcell \textcolor{white}{Q_8}\arrow[ur, "t"{white}, color=white]\arrow[ul, shift right, "t"'{white}, color=white]\arrow[d, shift right, "t"'{white}, color=white]\arrow[out=170, in=230, loop, looseness=5, "s"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{Q_9}\arrow[ul, "s"'{white}, color=white]\arrow[ur, shift right, "s"'{white}, color=white]\arrow[d, shift right, "s"'{white}, color=white]\arrow[out=-50, in=10, loop, looseness=5, "t"'{white}, color=white] \pgfmatrixnextcell\\
+\pgfmatrixnextcell \textcolor{white}{Q_6}\arrow[u, shift right, "s"'{white}, color=white]\arrow[d, shift right, "s"'{white}, color=white]\arrow[out=150, in=210, loop, looseness=5, "t"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{Q_7}\arrow[u, shift right, "t"'{white}, color=white]\arrow[d, shift right, "t"'{white}, color=white]\arrow[out=-30, in=30, loop, looseness=5, "s"'{white}, color=white] \pgfmatrixnextcell\\
+\pgfmatrixnextcell R \otimes_R B_s\arrow[dl, shift right, "t"'{white}, color=white]\arrow[u, shift right, "t"'{white}, color=white]\arrow[out=110, in=170, loop, looseness=5, "s"'{white}, color=white, start anchor={[xshift=-15pt]}, end anchor={[xshift=-15pt]}] \pgfmatrixnextcell \pgfmatrixnextcell R \otimes_R B_t\arrow[dr, shift right, "s"'{white}, color=white]\arrow[u, shift right, "s"'{white}, color=white]\arrow[out=10, in=70, loop, looseness=5, "t"'{white}, color=white, start anchor={[xshift=15pt]}, end anchor={[xshift=15pt]}] \pgfmatrixnextcell\\
+R_s\arrow[ur, shift right, "s"']\arrow[out=220, in=280, loop, looseness=5, "t"'] \pgfmatrixnextcell \pgfmatrixnextcell R\arrow[ul, "s"]\arrow[ur, "t"'] \pgfmatrixnextcell \pgfmatrixnextcell R_t\arrow[ul, shift right, "t"']\arrow[out=260, in=320, loop, looseness=5, "s"', outer sep=-0.5cm]
+\end{tikzcd}
+}
+\end{frame}
+
+%\begin{frame}
+%\frametitle{Demonstration -- Type $G_2$}
+%\noindent\\[4ex]
+%\adjustbox{scale=0.75,center}{
+%\begin{tikzcd}[overlay, labels={outer sep=-1cm}, nodes={circle, minimum size=2.5cm, inner sep=-0.25cm, outer sep=-0.75cm}, cramped, column sep=-0.75cm, row sep=-0.75cm]
+%\textcolor{white}{Q_{10}}\arrow[dr, shift right, "s"'{white}, color=white]\arrow[out=110, in=170, loop, looseness=5, "t"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{B_{big}}\arrow[out=110, in=170, loop, looseness=5, "t"'{white}, color=white]\arrow[out=10, in=70, loop, looseness=5, "s"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{Q_{11}}\arrow[dl, shift right, "t"'{white}, color=white]\arrow[out=10, in=70, loop, looseness=5, "s"'{white}, color=white]\\
+%\pgfmatrixnextcell \textcolor{white}{Q_8}\arrow[ur, "t"{white}, color=white]\arrow[ul, shift right, "t"'{white}, color=white]\arrow[d, shift right, "t"'{white}, color=white]\arrow[out=170, in=230, loop, looseness=5, "s"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{Q_9}\arrow[ul, "s"'{white}, color=white]\arrow[ur, shift right, "s"'{white}, color=white]\arrow[d, shift right, "s"'{white}, color=white]\arrow[out=-50, in=10, loop, looseness=5, "t"'{white}, color=white] \pgfmatrixnextcell\\
+%\pgfmatrixnextcell Q_6\arrow[u, shift right, "s"'{white}, color=white]\arrow[d, shift right, "s"'{white}, color=white]\arrow[out=150, in=210, loop, looseness=5, "t"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{Q_7}\arrow[u, shift right, "t"'{white}, color=white]\arrow[d, shift right, "t"'{white}, color=white]\arrow[out=-30, in=30, loop, looseness=5, "s"'{white}, color=white] \pgfmatrixnextcell\\
+%\pgfmatrixnextcell R \otimes_R B_s\arrow[dl, shift right, "t"']\arrow[u, shift right, "t"']\arrow[out=110, in=170, loop, looseness=5, "s"', start anchor={[xshift=-15pt]}, end anchor={[xshift=-15pt]}] \pgfmatrixnextcell \pgfmatrixnextcell R \otimes_R B_t\arrow[dr, shift right, "s"'{white}, color=white]\arrow[u, shift right, "s"'{white}, color=white]\arrow[out=10, in=70, loop, looseness=5, "t"'{white}, color=white, start anchor={[xshift=15pt]}, end anchor={[xshift=15pt]}] \pgfmatrixnextcell\\
+%R_s\arrow[ur, shift right, "s"']\arrow[out=220, in=280, loop, looseness=5, "t"'] \pgfmatrixnextcell \pgfmatrixnextcell R\arrow[ul, "s"]\arrow[ur, "t"'] \pgfmatrixnextcell \pgfmatrixnextcell R_t\arrow[ul, shift right, "t"']\arrow[out=260, in=320, loop, looseness=5, "s"', outer sep=-0.5cm]
+%\end{tikzcd}
+%}
+%\end{frame}
+
+\begin{frame}
+\frametitle{Demonstration -- Type $G_2$}
+\noindent\\[4ex]
+\adjustbox{scale=0.75,center}{
+\begin{tikzcd}[overlay, labels={outer sep=-1cm}, nodes={circle, minimum size=2.5cm, inner sep=-0.25cm, outer sep=-0.75cm}, cramped, column sep=-0.75cm, row sep=-0.75cm]
+\textcolor{white}{Q_{10}}\arrow[dr, shift right, "s"'{white}, color=white]\arrow[out=110, in=170, loop, looseness=5, "t"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{B_{big}}\arrow[out=110, in=170, loop, looseness=5, "t"'{white}, color=white]\arrow[out=10, in=70, loop, looseness=5, "s"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{Q_{11}}\arrow[dl, shift right, "t"'{white}, color=white]\arrow[out=10, in=70, loop, looseness=5, "s"'{white}, color=white]\\
+\pgfmatrixnextcell \textcolor{white}{Q_8}\arrow[ur, "t"{white}, color=white]\arrow[ul, shift right, "t"'{white}, color=white]\arrow[d, shift right, "t"'{white}, color=white]\arrow[out=170, in=230, loop, looseness=5, "s"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell \textcolor{white}{Q_9}\arrow[ul, "s"'{white}, color=white]\arrow[ur, shift right, "s"'{white}, color=white]\arrow[d, shift right, "s"'{white}, color=white]\arrow[out=-50, in=10, loop, looseness=5, "t"'{white}, color=white] \pgfmatrixnextcell\\
+\pgfmatrixnextcell Q_6\arrow[u, shift right, "s"'{white}, color=white]\arrow[d, shift right, "s"'{white}, color=white]\arrow[out=150, in=210, loop, looseness=5, "t"'{white}, color=white] \pgfmatrixnextcell \pgfmatrixnextcell Q_7\arrow[u, shift right, "t"'{white}, color=white]\arrow[d, shift right, "t"'{white}, color=white]\arrow[out=-30, in=30, loop, looseness=5, "s"'{white}, color=white] \pgfmatrixnextcell\\
+\pgfmatrixnextcell R \otimes_R B_s\arrow[dl, shift right, "t"']\arrow[u, shift right, "t"']\arrow[out=110, in=170, loop, looseness=5, "s"', start anchor={[xshift=-15pt]}, end anchor={[xshift=-15pt]}] \pgfmatrixnextcell \pgfmatrixnextcell R \otimes_R B_t\arrow[dr, shift right, "s"']\arrow[u, shift right, "s"']\arrow[out=10, in=70, loop, looseness=5, "t"', start anchor={[xshift=15pt]}, end anchor={[xshift=15pt]}] \pgfmatrixnextcell\\
+R_s\arrow[ur, shift right, "s"']\arrow[out=220, in=280, loop, looseness=5, "t"'] \pgfmatrixnextcell \pgfmatrixnextcell R\arrow[ul, "s"]\arrow[ur, "t"'] \pgfmatrixnextcell \pgfmatrixnextcell R_t\arrow[ul, shift right, "t"']\arrow[out=260, in=320, loop, looseness=5, "s"', outer sep=-0.5cm]
+\end{tikzcd}
+}
+\end{frame}
+
+\begin{frame}
+\frametitle{Type $G_2$ Complete -- The Pond Skater}
 \noindent\\[4ex]
 \adjustbox{scale=0.75,center}{
 \begin{tikzcd}[overlay, labels={outer sep=-1cm}, nodes={circle, minimum size=2.5cm, inner sep=-0.25cm, outer sep=-0.75cm}, cramped, column sep=-0.75cm, row sep=-0.75cm]
